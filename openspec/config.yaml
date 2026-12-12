@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  All artifacts must be written in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+operations:
+  apply:
+    guidance:
+      - "Читай docs/superpowers/plans/implementation/START.md и соответствующий подробный план."
+      - "Используй стабильный номер в начале описания задачи и проверяй предшественников. Трей только по выбору пользователя после 8.3."
+      - "Сначала запиши доказательство в docs/superpowers/plans/implementation/PROGRESS.md, затем отметь задачу в tasks.md и проверь прогресс через CLI."
+      - "Для WIN нужны реальные результаты Windows. Не повторяй непроверенные изменения REAPER после сбоя."
