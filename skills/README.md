@@ -5,10 +5,11 @@
 | [repaer](repaer/SKILL.md) | Проекты, сохранение, диагностика и восстановление связи с guitarist MCP |
 | [reaper-midi](reaper-midi/SKILL.md) | Перенос партитур и табулатур в MIDI, проверка нот |
 | [reaper-piano](reaper-piano/SKILL.md) | Фортепианное переложение и Analog Lab V с American Home Grand |
+| [reaper-drums](reaper-drums/SKILL.md) | Ударные MIDI и проверка цепочки EZdrummer 3 Bright Room Classic |
 
 ## Установка
 
-Сначала [настройте Guitarist Assistant](../docs/windows.md). Скопируйте три папки из этого каталога в `%USERPROFILE%\.codex\skills`. Если одноимённые навыки уже установлены, сравните версии и сохраните свои правки. Откройте новый чат Codex.
+Сначала [настройте Guitarist Assistant](../docs/windows.md). Скопируйте четыре папки из этого каталога в `%USERPROFILE%\.codex\skills`. Если одноимённые навыки уже установлены, сравните версии и сохраните свои правки. Откройте новый чат Codex.
 
 Для сохранения через Lua создайте папку `%USERPROFILE%\Downloads\Studing Guitar`. Параметры projectsRoot и importRoot сервера остаются независимыми. Навыки не меняют их.
 
@@ -27,3 +28,23 @@ $trackId = Read-Host 'trackId дорожки рояля вместе с фигу
 ```
 
 Скрипт распознаёт сохранённое состояние VST3i Analog Lab V с указанным заводским пресетом. Он создаёт `assets\American Home Grand.RfxChain` в установленном навыке и не перезаписывает существующий файл. Проект, локальная цепочка и сам плагин в репозиторий не входят.
+
+## Локальная цепочка барабанов
+
+> $reaper-drums Проверь основную дорожку барабанов в моём проекте и сравни обработку с образцом. Оставь MIDI без изменений.
+
+Для воспроизведения нужны EZdrummer 3 с библиотекой Bright Room, ReaEQ, ReaComp, ReaVerbate и JS loser/Saturation. Готовая цепочка хранится локально. Для проверки своего RPP и экспорта в новый файл выполните в PowerShell 7.2+ следующие команды.
+
+~~~powershell
+$check = Join-Path $env:USERPROFILE '.codex\skills\reaper-drums\scripts\check-drums.ps1'
+$filename = Read-Host 'Полный путь к RPP'
+$trackId = Read-Host 'trackId основной дорожки из project_read с фигурными скобками'
+$chain = Read-Host 'Полный путь нового файла Drums (compressed by Chat GPT).RfxChain в FXChains'
+& $check -Path $filename -TrackId $trackId -ExportPath $chain
+~~~
+
+Если цепочка уже существует, достаточно выполнить команду проверки без экспорта.
+
+~~~powershell
+& $check -Path $chain
+~~~

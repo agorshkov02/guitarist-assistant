@@ -1,0 +1,4 @@
+interface:
+  display_name: "REAPER · Барабаны"
+  short_description: "Ударные MIDI и цепочка EZdrummer 3 Bright Room Classic"
+  default_prompt: "Используй $reaper-drums для барабанной партии в REAPER с EZdrummer 3 и моей цепочкой FX."
