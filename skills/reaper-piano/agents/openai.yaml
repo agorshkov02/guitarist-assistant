@@ -1,0 +1,4 @@
+interface:
+  display_name: "REAPER · Фортепиано"
+  short_description: "Фортепианное MIDI и рояль Analog Lab V American Home Grand"
+  default_prompt: "Используй $reaper-piano для фортепианной партии в REAPER с American Home Grand."

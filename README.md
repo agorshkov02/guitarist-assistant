@@ -4,7 +4,7 @@
 
 **Windows x64 · REAPER 7.86 · Full 0.1.1 · Lua v3**
 
-[Установка](docs/windows.md) · [Голос](docs/voice-setup.md) · [Разработка](CONTRIBUTING.md) · [Результаты приёмки](docs/evidence/bridge.md) · [Ограничения](#ограничения)
+[Установка](docs/windows.md) · [Голос](docs/voice-setup.md) · [Навыки Codex](skills/README.md) · [Разработка](CONTRIBUTING.md) · [Результаты приёмки](docs/evidence/bridge.md) · [Ограничения](#ограничения)
 
 ## Первые пять минут
 

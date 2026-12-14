@@ -1,0 +1,4 @@
+interface:
+  display_name: "REAPER"
+  short_description: "Проекты REAPER и восстановление связи с guitarist MCP"
+  default_prompt: "Используй $repaer для работы с проектом через guitarist MCP."
