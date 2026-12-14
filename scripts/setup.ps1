@@ -1,11 +1,21 @@
-param([switch]$Update)
+[CmdletBinding(DefaultParameterSetName='Install')]
+param(
+ [Parameter(ParameterSetName='Update')][switch]$Update,
+ [Parameter(ParameterSetName='Check')][switch]$Check,
+ [Parameter(ParameterSetName='Repair')][switch]$Repair
+)
 $ErrorActionPreference='Stop'
 $dir=Join-Path $env:LOCALAPPDATA 'GuitaristAssistant'
 $settings=Join-Path $dir 'settings.json'
-if ($Update) {
+$existing=$Update -or $Repair -or $Check
+if ($existing) {
+ if(!(Test-Path -LiteralPath $settings -PathType Leaf)){throw 'Missing settings.json. Run setup.cmd for initial installation.'}
  $saved=Get-Content -LiteralPath $settings -Raw -Encoding UTF8 | ConvertFrom-Json
  if($saved.version -ne 1){throw 'Unsupported settings'}
- $resource=(Get-Item -LiteralPath $saved.resourcePath).FullName
+ if($saved.resourcePath -notmatch '^[A-Za-z]:[\\/]|^\\\\'){throw 'Expected absolute resourcePath'}
+ $resourceItem=Get-Item -LiteralPath $saved.resourcePath
+ if(!$resourceItem.PSIsContainer -or ($resourceItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Invalid resource directory'}
+ $resource=$resourceItem.FullName
 } else {
 if (Test-Path -LiteralPath $settings) { throw 'Existing settings preserved' }
 function Read-DirectoryPath([string]$prompt) {
@@ -43,21 +53,59 @@ function Write-NewText($path,$text) {
 }
 $base=Split-Path -Parent $PSScriptRoot
 $pkg=Get-Content -Raw -LiteralPath (Join-Path $base 'package.json') | ConvertFrom-Json
-$version=$pkg.version+'-v3-'+$(if($pkg.edition -eq 'core'){'core'}else{'full'})
+$manifest=Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'bridge.config.json') | ConvertFrom-Json
+$edition=if($pkg.edition -eq 'core'){'core'}else{'full'}
+$version="$($pkg.version)-v$($manifest.protocol)-$edition"
+if($version -notmatch '^[\d.]+-v\d+-(core|full)$'){throw 'Invalid bridge version'}
+$modules=@($manifest.core)
+if($edition -eq 'full'){$modules+=@($manifest.full)}
 $target=Join-Path $resource "Scripts\GuitaristAssistant\$version"
 $node=Join-Path $base 'node.exe'
 if(!(Test-Path -LiteralPath $node)){ $node=(Get-Command node.exe).Source }
 $server=Join-Path $base 'dist\server.js'
 if(!(Test-Path -LiteralPath $server)){throw 'Build server first'}
-if(Test-Path -LiteralPath $target){throw 'Existing scripts preserved'}
-[void][IO.Directory]::CreateDirectory($target)
-Get-ChildItem -LiteralPath (Join-Path $base 'reaper') -File -Filter '*.lua' | ForEach-Object {
- [IO.File]::Copy($_.FullName,(Join-Path $target $_.Name),$false)
-}
 $toml=Join-Path $dir "guitarist-$version.toml"
-Write-NewText $toml ('[mcp_servers.guitarist]'+[Environment]::NewLine+'command = '+(ConvertTo-Json $node)+[Environment]::NewLine+'args = ['+(ConvertTo-Json $server)+']')
-if(!$Update){
+$fragment='[mcp_servers.guitarist]'+[Environment]::NewLine+'command = '+(ConvertTo-Json $node)+[Environment]::NewLine+'args = ['+(ConvertTo-Json $server)+']'
+if(!$Check -and !$Repair){
+ if(Test-Path -LiteralPath $target){throw 'Existing scripts preserved'}
+ if(Test-Path -LiteralPath $toml){throw 'Existing MCP fragment preserved'}
+}
+# Do the entire comparison before creating any files. Never mix edited and stock modules.
+foreach($folder in @((Join-Path $resource 'Scripts'),(Join-Path $resource 'Scripts\GuitaristAssistant'),$target)){
+ if(Test-Path -LiteralPath $folder){
+  $item=Get-Item -LiteralPath $folder -Force
+  if(!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw "Invalid scripts directory: $folder"}
+ }
+}
+$missing=@()
+foreach($name in $modules){
+ if($name -notmatch '^[a-z0-9_]+$'){throw 'Invalid Lua module name'}
+ $source=Join-Path $base "reaper\$name.lua"
+ $dest=Join-Path $target "$name.lua"
+ if(!(Test-Path -LiteralPath $source -PathType Leaf)){throw "Incomplete package: $name.lua"}
+ if(!(Test-Path -LiteralPath $dest)){$missing+=$name;continue}
+ $item=Get-Item -LiteralPath $dest -Force
+ if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw "Invalid module: $dest"}
+ $original=[IO.File]::ReadAllText($source).Replace("`r`n","`n").TrimEnd()
+ $installed=[IO.File]::ReadAllText($dest).Replace("`r`n","`n").TrimEnd()
+ if($original -cne $installed){throw "Modified module preserved: $dest. Compare with the matching release."}
+}
+$needToml=!(Test-Path -LiteralPath $toml)
+if($Check){
+ if($missing.Count -or $needToml){throw "Missing modules: $($missing -join ', '); missing MCP fragment: $needToml. Run setup.cmd -Repair."}
+ Write-Output "OK: $($modules.Count) Lua modules and MCP fragment present. Run doctor.cmd to check heartbeat."
+}else{
+ [void][IO.Directory]::CreateDirectory($target)
+ foreach($name in $missing){
+  [IO.File]::Copy((Join-Path $base "reaper\$name.lua"),(Join-Path $target "$name.lua"),$false)
+ }
+ if($needToml){Write-NewText $toml $fragment}
+}
+if(!$needToml -and [IO.File]::ReadAllText($toml).Trim() -cne $fragment){
+ Write-Warning 'Existing MCP fragment differs from this installation. Preserved. Verify command and args in Codex.'
+}
+if(!$existing){
 Write-NewText $pin (Get-FileHash -LiteralPath $exe.FullName -Algorithm SHA256).Hash
 Write-NewText $settings ($config|ConvertTo-Json -Depth 4)
 }
-Write-Output "Load $target\bridge.lua in REAPER Actions. MCP fragment: $toml"
+Write-Output "REAPER Actions (run once if offline): $target\bridge.lua. MCP fragment: $toml"

@@ -41,13 +41,14 @@ function archive(dir,kind){
 try{
  const build=join(temp,'build')
  execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--outDir',build],{stdio:'inherit'})
- for(const f of ['setup.cmd','doctor.cmd','scripts/setup.ps1','scripts/doctor.mjs','docs/windows.md','docs/release.md','reaper/LICENSE-json.txt'])copy(main,f)
+ for(const f of ['setup.cmd','doctor.cmd','scripts/setup.ps1','scripts/bridge.config.json','settings.example.json','scripts/doctor.mjs','docs/windows.md','docs/release.md','reaper/LICENSE-json.txt'])copy(main,f)
  writeFileSync(join(main,'package.json'),JSON.stringify({name:'guitarist-assistant',version:'0.1.1',type:'module',edition:core?'core':'full'}))
  copy(main,process.execPath,'node.exe')
  copy(main,'scripts/LICENSE-node.txt','LICENSE-node.txt')
- const modules=['bridge','transport','validate','json','operations','sha256']
+ const manifest=JSON.parse(readFileSync('scripts/bridge.config.json','utf8'))
+ const modules=[...manifest.core]
  if(!core)for(const f of ['docs/contract.md','docs/fx-compatibility.md'])copy(main,f)
- if(!core)modules.push('identity','projects','settings','music','raw','patch','fx')
+ if(!core)modules.push(...manifest.full)
  for(const m of modules)copy(main,'reaper/'+m+'.lua')
  if(core){
   const lua=join(main,'reaper/bridge.lua')
