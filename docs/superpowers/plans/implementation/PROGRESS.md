@@ -19,7 +19,68 @@
 
 | ID | Дата и состояние | Проверка, результат и версия | Следующее действие или условие снятия блокера |
 |---|---|---|---|
+| 1.1 | 2026-12-13 · проверено | Контракт src/protocol.ts и reaper/validate.lua, package-lock.json. Node 24.14.0, TypeScript 5.9.3, SDK 2.5.0, Zod 4.6.7. npm run build и npm run typecheck успешны. tests/contract.test.ts 4/4, включая BAD_REQUEST и null. | Перепроверить при изменении протокола. |
+| 1.2 | 2026-12-13 · проверено | В src/server.ts подключён SDK serveStdio. dist/server.js собран. tests/stdio.test.ts 3/3. Потоки в памяти, server/discover и initialize, tools/list, tools/call, отказ на лишние поля, doctor с имитацией выключенной DAW в пределах 5 с. | Реальные клиенты и измерение на стенде в 1.7. |
+| 1.3 | 2026-12-13 · проверено | src/bridge.ts проверяет heartbeat и отмену перед публикацией. tests/bridge.test.ts 2/2. npm test 26/26, включая tests/lua.test.ts с Lua 5.4 через Wasmoon 1.16.0, две вкладки, кириллицу, null, массив и объект. | 1.4 и 1.5, затем проверка на реальном стенде. |
+| 1.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/recovery.test.ts — успешно. src/operations.ts и reaper/operations.lua. Два процесса дали один эффект, потеря ответа, подмена, просрочка и partial проверены также в tests/operations.test.lua. | Стенд отдельно по WIN. |
+| 1.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/launch.test.ts — успешно. src/reaper/launch.ts и scripts/setup.ps1. Один запуск при гонке, предел ожидания, проверка Scripts и TOML. | Стенд отдельно по WIN. |
+| 1.6 | 2026-12-13 · проверено | Node 24.14.0, v3. node --test tests/package-core.test.ts — успешно. scripts/package.mjs и src/core.ts. npm run package:core. Запуск из временного каталога с кириллицей, четыре инструмента, отказ старому мосту. | Стенд отдельно по WIN. |
+| 2.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/projects.test.ts — успешно. src/paths.ts и src/projects.ts. Проверены два одинаковых имени, цикл junction, перенаправленный и недоступный корень. | Стенд отдельно по WIN. |
+| 2.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/tabs.test.ts — успешно. reaper/projects.lua. Симуляция отмены, устаревшей вкладки, активации и неоднозначности. | Стенд отдельно по WIN. |
+| 2.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/create.test.ts — успешно. reaper/projects.lua и src/projects.ts. Гонка двух резервирований, бит 8, Media и проверка сохранения на имитации. | Стенд отдельно по WIN. |
+| 2.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/transport.test.ts — успешно. reaper/transport.lua и bridge.lua. Возврат к 12,5 с, барьер запуска, отложенная проверка перехода. | Стенд отдельно по WIN. |
+| 2.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/record.test.ts — успешно. src/transport.ts и reaper/transport.lua. Подмена входа, режима и пути, повтор записи и остановка на имитации. | Стенд отдельно по WIN. |
+| 3.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/grid.test.ts — успешно. src/music/grid.ts и check.ts. Дроби, непредставимые тики, лиги, CC, паузы, слова, запрет velocity 0. | Стенд отдельно по WIN. |
+| 3.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/settings.test.ts — успешно. reaper/settings.lua и src/music/settings.ts. 135 QPM, затакт, уровень, pan и защита непустого проекта. | Стенд отдельно по WIN. |
+| 3.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/selection.test.ts — успешно. src/music/selection.ts и reaper/music.lua. Средняя нота, правая граница, два дубля и внешняя ссылка. | Стенд отдельно по WIN. |
+| 3.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/drums.test.ts — успешно. src/music/drums.ts. Хеш карты, смена pitch без сдвига, неизвестная артикуляция и пользовательские карты. | Стенд отдельно по WIN. |
+| 3.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/preview.test.ts — успешно. src/music/preview.ts и src/server.ts. TTL, однократность, границы и смена карты в workflow.test.ts. | Стенд отдельно по WIN. |
+| 3.6 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/midi.test.ts — успешно. reaper/music.lua и raw.lua. Сырые сообщения каналов 1, 10, 16, текст, CC и ошибка в один тик. Частичный эффект проверен в operations.test.lua. | Стенд отдельно по WIN. |
+| 3.7 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/patch.test.ts — успешно. reaper/patch.lua и src/music/provenance.ts. Общий источник, несколько дублей, восстановление байтов, MANUAL_EDIT в workflow.test.ts. | Стенд отдельно по WIN. |
+| 3.8 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/audition.test.ts — успешно. reaper/music.lua. Подтверждённый получатель, один On и Off, отказ при записи и превышении длительности. | Стенд отдельно по WIN. |
+| 4.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/fx-probe.test.ts — успешно. reaper/fx_probe.lua и docs/fx-compatibility.md. Изолированная проверка доступности, диалог не подтверждает успех. | Стенд отдельно по WIN. |
+| 4.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/fx.test.ts — успешно. reaper/fx.lua. GUID, неоднозначность, чтение автоматизации без включения. Пресеты ограничены текущим именем. | Стенд отдельно по WIN. |
+| 4.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/fx-edit.test.ts — успешно. reaper/fx.lua и validate.lua. Правка второго ReaEQ, защита автоматизации и отказ неизвестному плагину на имитации. | Стенд отдельно по WIN. |
+| 4.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/chains.test.ts — успешно. src/fx/chains.ts. Пересканирование, две одноимённые цепочки, смена хеша и удаление. | Стенд отдельно по WIN. |
+| 4.6 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/chain-apply.test.ts — успешно. reaper/fx.lua и src/server.ts. Append и replace на имитации, сбой второй копии и несовпадение параметра. Для файлов предусмотрен ручной шаг. | Стенд отдельно по WIN. |
+| 5.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/pages.test.ts — успешно. src/notation/pages.ts. Повреждённый PDF, ориентация EXIF, повтор, пробел в страницах, вырезка и устаревший файл. | Стенд отдельно по WIN. |
+| 5.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/transcribe.test.ts — успешно. src/notation/transcribe.ts. Перенос высоты, легенда и 12 ударов, четыре совпадения. | Стенд отдельно по WIN. |
+| 5.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/musicxml.test.ts — успешно. src/notation/musicxml.ts и repeats.ts. Два окончания, голоса, смена divisions, chord, транспозиция и отказ DTD. | Стенд отдельно по WIN. |
+| 5.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/score-check.test.ts — успешно. src/notation/snapshots.ts и compare.ts. Два снимка, затакт, пустой такт, пропуск, лишнее событие и сдвиг на тик. | Стенд отдельно по WIN. |
+| 5.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/score-reread.test.ts — успешно. src/notation/recheck.ts и src/server.ts. Повторное получение PNG, выделение второго прохода, согласованная правка, сохранение ссылки и отказ при потере оригинала. | Стенд отдельно по WIN. |
+| 6.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/chart.test.ts — успешно. src/song/chart.ts. Два круга, обращения, половины, подтверждение слов и некорректная гармония. | Стенд отдельно по WIN. |
+| 6.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/melody.test.ts — успешно. src/song/melody.ts. Свободный ритм, неоднозначность, опорная доля и варианты с обоснованием. | Стенд отдельно по WIN. |
+| 6.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/arrange.test.ts — успешно. src/song/arrange.ts. Пять элементов, клавиши в припеве, C/E, две фактуры, удары и слова. | Стенд отдельно по WIN. |
+| 6.4 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/song-apply.test.ts — успешно. reaper/music.lua и src/song/store.ts. Шесть элементов на трёх треках, два независимых экземпляра, сохранение и чтение в workflow.test.ts. | Стенд отдельно по WIN. |
+| 6.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/song-revision.test.ts — успешно. src/server.ts и src/song/arrange.ts. Нота через границу звучит один раз, адресная замена и конфликт с соседней правкой в workflow.test.ts. | Стенд отдельно по WIN. |
+| 7.1 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/voice-device.test.ts — успешно. voice/public/audio.js и worklet.js. Конкретное устройство, потеря PCM и устаревший обработчик на имитации браузера. | Стенд отдельно по WIN. |
+| 7.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/voice-host.test.ts — успешно. voice/src/auth.ts и main.ts. Origin, одноразовое приглашение, закрытие сессии, единственный владелец loopback. | Стенд отдельно по WIN. |
+| 7.3 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/recognize.test.ts — успешно. voice/public/worklet.js и voice/src/recognize.ts. Обработка 44,1 и 48 кГц в 16 кГц, обрыв, переполнение. Загрузка OfflineRecognizer проверена отдельно без модели. | Стенд отдельно по WIN. |
+| 7.5 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/commands.test.ts — успешно. voice/src/commands.ts. Финальная команда, отрицания, незавершённые и составные фразы. | Стенд отдельно по WIN. |
+| 7.6 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/voice-client.test.ts — успешно. voice/src/client.ts. Запись без play, запрет при дубле, stop, поздняя фраза и снятие привязки. | Стенд отдельно по WIN. |
+| 8.1 | 2026-12-13 · проверено | Node 24.14.0, v3. node --test tests/package.test.ts — успешно. scripts/package.mjs. npm run package:win. Два архива, хеши и загрузка canvas и sherpa-onnx из распакованной поставки. | Стенд отдельно по WIN. |
+| 8.2 | 2026-12-13 · проверено | Node 24.14.0, v3. npm test, tests/setup.test.ts — успешно. scripts/setup.ps1 и doctor.mjs. Имитация обновления рядом со старой версией, сохранение настроек, карты и Lua, отказ v2. Откат описан в docs/release.md. | Стенд отдельно по WIN. |
+
+Подтверждение автоматических проверок и SHA-256 находятся в [сводке](../../../implementation-status.md). Ручные задачи WIN отложены по запросу пользователя. Следующая проверка 1.7.
+
+## 14 декабря 2026 · 0.1.1
+
+Исправлены 18 замечаний QA. Регрессия 22/22, полный набор 98/98, распаковка 2/2. Проверены MCP stdio, чтение в REAPER 7.86 и локальное распознавание WAV. Статус WIN не изменён. Подробности в [сводке](../../../implementation-status.md).
 
 ## Принятые решения
 
 Здесь фиксировать только полученные ответы пользователя и проверенные ограничения с датой и областью действия. Не считать отсутствие ответа разрешением.
+
+## 14 декабря · интеграция 1.7–8.3 · частичная приёмка
+
+1.7 и 2.6 — MCP 41, doctor v3, открыта отдельная расходная вкладка с кириллицей. Далее сверить dirty и повторные запросы. Без записи.
+
+### Факты и продолжение · 14 декабря 2026
+
+Прогон завершён, OpenSpec 41/51. REAPER 7.86, v3, Full + Voice 0.1.1 с четырьмя локальными исправлениями. Первая строка раздела описывает начало прогона.
+
+- 1.7 [Связь](../../../evidence/bridge.md) и 2.6 [Проекты](../../../evidence/projects.md). Продолжить с portable, блокировок очереди и предельной нагрузки.
+- 3.9 [MIDI](../../../evidence/midi.md), 4.2 [Цепочки](../../../evidence/fx-probe.md), 4.7 [Инструменты](../../../evidence/fx.md). Остались audition, специальные режимы и активная карта библиотеки.
+- 5.6 [Ноты](../../../evidence/score.md) и 6.6 [Подклад](../../../evidence/backing.md). Нужны оригинал с разметкой и сверка звучания.
+- 7.4 [Модель](../../../evidence/audio.md), 7.7 [Клиент](../../../evidence/voice.md). Пользователь отложил микрофон и запись. Не запускать запись без явного подтверждения.
+- 8.3 [Сборка](../../../acceptance.md). 102/102 и 2/2. Чистая Windows не проверена. Трей не начинали.

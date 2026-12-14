@@ -1,0 +1,1 @@
+json.lua is an original component of Guitarist Assistant. No third-party JSON code is bundled.

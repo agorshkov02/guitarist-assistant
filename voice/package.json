@@ -1,0 +1,1 @@
+{"name":"guitarist-voice","private":true,"type":"module","scripts":{"start":"node src/main.ts","typecheck":"tsc --noEmit"},"dependencies":{"sherpa-onnx-node":"1.12.20"},"devDependencies":{"@types/node":"24.10.0","typescript":"5.9.3"}}
