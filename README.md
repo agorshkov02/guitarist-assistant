@@ -6,6 +6,8 @@
 
 [Установка](docs/windows.md) · [Голос](docs/voice-setup.md) · [Разработка](CONTRIBUTING.md) · [Результаты приёмки](docs/evidence/bridge.md) · [Ограничения](#ограничения)
 
+[Восстановление связи с REAPER](docs/windows.md#восстановление-моста-без-переустановки) · [Lua-мост](reaper/bridge.lua) · [Пример настроек](settings.example.json)
+
 ## Первые пять минут
 
 Если приложение уже настроено, повторно запускать `setup.cmd` не нужно.

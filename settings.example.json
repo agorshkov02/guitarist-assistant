@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "profile": "main",
+  "reaperExe": "C:\\Program Files\\REAPER (x64)\\reaper.exe",
+  "resourcePath": "D:\\REAPER-Portable",
+  "projectsRoot": "D:\\Music\\Projects",
+  "importRoot": "D:\\Music\\Scores",
+  "readOnlyFxRoots": [
+    "D:\\REAPER-Portable\\FXChains"
+  ]
+}

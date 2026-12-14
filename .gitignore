@@ -29,3 +29,10 @@ artifacts/
 *.midi
 Thumbs.db
 Desktop.ini
+
+# Local Codex and REAPER connection files
+guitarist-*-v*-*.toml
+reaper.sha256
+**/.codex/config.toml
+**/GuitaristAssistant/settings.json
+**/bridge-*/heartbeat.json
